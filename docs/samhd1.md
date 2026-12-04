@@ -36,14 +36,22 @@ checkpoint matters.
 | Population frequency | ≈ 1.1 × 10⁻⁵ (gnomAD v4) — very rare |
 | Location | extreme C-terminal edge of the HD phosphohydrolase domain, 27 residues from the T592 regulatory hinge |
 
-Swapping a small alanine for a bulkier, hydroxyl-bearing threonine at position
-565 is predicted to distort the C-terminal regulatory lobe of the enzyme — the
-"latch" that gates its activity.
+The single-letter change, a small alanine swapped for a bulkier, hydroxyl-bearing
+threonine at position 565, is the primary cause we are tracing. In our modelling,
+residue 565 is not at a subunit interface and no tetramer came apart in any
+simulation; the substitution is instead computed to carry a large free-energy
+penalty (about +5.6 kcal/mol in one force field, a model value). A contact from
+Thr565 to Cys554 appears in the AlphaFold 3 model on one chain only and may be a
+prediction artifact, so we no longer describe it as a "latch" or as the cause. The
+tetramer still folds, yet the model shows extra energy and changed packing with
+just one substituted chain. What that energy represents is not yet characterized,
+so a partial or conformational dominant-negative effect remains possible.
 
 **What the lab work shows (established):** In cell-line work from a 2022
-doctoral dissertation (LMU München), A565T reduced protein stability roughly
-2.4-fold and caused near-complete loss of dNTPase activity. That is cell-line
-data; it has not yet been confirmed in primary human cells from a heterozygous
+doctoral dissertation (LMU München), A565T lowered SAMHD1 protein roughly
+2.4-fold and sensitised cells to ara-C to about the level seen in SAMHD1
+knockout cells, a loss-of-function readout. dNTPase activity itself was not
+assayed directly. That is cell-line data; it has not yet been confirmed in primary human cells from a heterozygous
 carrier.
 
 **Haploinsufficiency vs. dominant-negative (open question):** We currently
@@ -51,7 +59,9 @@ model the variant as acting through **haploinsufficiency** — one good copy is
 not enough for full function. Whether the impaired copy actively *poisons* the
 healthy protein (a dominant-negative effect on the four-unit SAMHD1 complex)
 rather than simply dropping out of the pool is an unresolved structural
-question, and it matters for how any future gene therapy is designed. Structural
+question, and it matters for how any future gene therapy is designed. Our models
+show an effect with only one substituted chain in the tetramer, which keeps a
+partial or conformational dominant-negative effect on the table; structural
 modeling to test this is ongoing.
 
 ## The mechanism: one root cause, four streams
@@ -108,9 +118,10 @@ well controlled.
   heterozygous carrier (the strongest data so far is from knockout, not
   heterozygous, systems) — see the [pathway map](pathways.md#gold) for the
   gold stream's evidence caveat specifically.
-- Structural predictions of the C-terminal latch have not yet been folded into
-  the formal concept papers and are kept strictly separate from established
-  biochemistry.
+- Structural and free-energy modelling of the C-terminal region around residue
+  565 is computational, tested in one force field so far, and kept strictly
+  separate from established biochemistry. It is not yet a statement about
+  dNTPase activity in heterozygous carriers.
 
 ---
 

@@ -27,7 +27,7 @@ Move the three-arm model from framework to evidence:
   carrier-derived cells (the current gap — most direct evidence is from
   knockout systems, not heterozygous cells).
 - **Structural modeling** to resolve the haploinsufficiency vs.
-  dominant-negative question at the C-terminal latch — the answer directly
+  dominant-negative question for the A565T substitution — the answer directly
   shapes any gene-correction strategy.
 
 ## 3. Treat what is treatable now

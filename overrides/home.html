@@ -26,11 +26,14 @@
   <section class="gc-hero">
     <div>
       <span class="gc-eyebrow">SAMHD1 c.1693G&gt;A &middot; p.Ala565Thr &middot; heterozygous</span>
-      <h1>One extra bond.<br><em>23 broken molecular jobs. 73 collapsed cellular checkpoints.</em></h1>
-      <p>A threonine where an alanine should be. It grabs Cys554, stiffens a hinge built to stay
-         flexible, and locks the molecular machinery that powers the enzyme.</p>
+      <h1>One letter changed.<br><em>In our model: 23 molecular jobs broken, 73 cellular checkpoints affected.</em></h1>
+      <p>A threonine where an alanine should be. That single substitution at position 565 is the
+         primary cause we are tracing. In our computational model it is costly for the protein
+         (about +5.6&nbsp;kcal/mol, one force field, a model value rather than a measurement), and in cell-line
+         work it lowers SAMHD1 protein about 2.4-fold and sensitises cells to ara-C like a knockout (dNTPase activity itself was not assayed). A contact from Thr565 to Cys554
+         shows up in the AlphaFold&nbsp;3 model, but it is a side feature of the change, not a latch and not the cause.</p>
       <p>SAMHD1 is not one job. It manages DNA building blocks, repairs broken chromosomes, restricts viruses,
-         calms inflammation, and protects mitochondria &mdash; working across 73 checkpoints in every compartment of the cell.
+         calms inflammation, and protects mitochondria &mdash; working across 73 modelled checkpoints in every compartment of the cell.
          Damage the enzyme and you do not get one disease. You get a family that has been misdiagnosed one organ system at a time for a hundred years.</p>
       <p style="margin-top:1.6rem">
         <a class="md-button md-button--primary" href="{{ 'samhd1/' | url }}">See the blast radius</a>
@@ -39,16 +42,16 @@
     </div>
     <figure class="gc-figure">
       <img src="{{ 'assets/a565t-annotated.jpg' | url }}?v=3"
-           alt="AlphaFold 3 model of A565T: aberrant polar latch / hydrogen bond from Thr565 to Cys554">
-      <figcaption><span>The single errant bond &middot; AF3 &middot; chain A &middot; surroundings 5&Aring;</span>
+           alt="AlphaFold 3 model of A565T: Thr565 with a predicted hydrogen bond to Cys554, seen on one chain only">
+      <figcaption><span>The A565T substitution &middot; AF3 &middot; chain A &middot; Thr565&ndash;Cys554 contact (one chain only) &middot; surroundings 5&Aring;</span>
                   <span style="color:var(--gc-fuse)">Predicted</span></figcaption>
     </figure>
   </section>
 
   <!-- ── Stats ──────────────────────────────────────────────────────── -->
   <section class="gc-stats">
-    <div><b>73</b><span>checkpoints across 5 layers</span></div>
-    <div><b>&gt;75%</b><span>loss where the 4-part enzyme must assemble</span></div>
+    <div><b>73</b><span>modelled checkpoints across 5 layers</span></div>
+    <div><b>&gt;75%</b><span>modelled loss where the 4-part enzyme must assemble</span></div>
     <div><b>5/3</b><span>generations traced / sequence-confirmed</span></div>
     <div><b>0</b><span>published heterozygous case series</span></div>
   </section>
@@ -60,21 +63,21 @@
     <p class="gc-lede">SAMHD1 only works as a tetramer &mdash; four copies assembled together. One variant copy
       does not give you half an enzyme; it gives you tetramers of mixed composition. Anything that needs all
       four subunits intact falls much further than gene dosage predicts. That split is why the damage lands
-      across five separate domains of biology at once.</p>
+      across five separate domains of biology at once. The loss percentages on this page are model estimates from our function atlas, not measurements in carriers.</p>
 
     <div class="gc-grid gc-grid--5" style="margin-top:1.75rem">
       <div><span class="gc-rule" style="background:#4a7fd4"></span><h3>dNTP balance</h3>
         <p>Cell metabolism. The dNTPase and everything that runs on it &mdash; the hardest hit.</p>
-        <span class="gc-tag">9 functions &middot; &gt;75% loss</span></div>
+        <span class="gc-tag">9 functions &middot; &gt;75% modelled loss</span></div>
       <div><span class="gc-rule" style="background:#7d6bd4"></span><h3>Genome integrity</h3>
         <p>Fork stabilisation and homologous recombination. Tumour-development risk.</p>
-        <span class="gc-tag" style="color:#c9a227">16 functions &middot; 30&ndash;40% loss</span></div>
+        <span class="gc-tag" style="color:#c9a227">16 functions &middot; 30&ndash;40% modelled loss</span></div>
       <div><span class="gc-rule" style="background:#4fd1a5"></span><h3>Viral restriction</h3>
         <p>Intrinsic immunity &mdash; HIV-1 and mobile elements. Runs on the dNTPase.</p>
-        <span class="gc-tag">5 functions &middot; &gt;75% loss</span></div>
+        <span class="gc-tag">5 functions &middot; &gt;75% modelled loss</span></div>
       <div><span class="gc-rule" style="background:#d4574a"></span><h3>Immune modulation</h3>
         <p>The IRF7 brake and the interferon second wave. Autoimmunity.</p>
-        <span class="gc-tag" style="color:#c9a227">15 functions &middot; 30&ndash;40% loss</span></div>
+        <span class="gc-tag" style="color:#c9a227">15 functions &middot; 30&ndash;40% modelled loss</span></div>
       <div style="outline:1px solid #46280f"><span class="gc-rule" style="background:#f26522"></span>
         <h3>Mitochondrial integrity</h3>
         <p>VDAC1, mtDNA containment, mitophagy. Where the metabolic arm and the immune arm turn out to be
@@ -178,7 +181,7 @@
           no clinician can recognise it.</span></li>
         <li style="margin-bottom:.9rem"><b>Confirm the mechanism.</b>
           <span style="color:var(--gc-ink-dim)">ISG scores across the kindred, primary-cell work, and the
-          structural question at the C-terminal latch.</span></li>
+          modelling of the C-terminal region around residue 565.</span></li>
         <li style="margin-bottom:.9rem"><b>Treat what is treatable now.</b>
           <span style="color:var(--gc-ink-dim)">JAK inhibition clears the interferon arm and leaves a
           JAK-resistant floor. Six study arms are designed around that split.</span></li>

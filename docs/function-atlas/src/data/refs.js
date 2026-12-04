@@ -629,7 +629,7 @@ export const REFS = {
       "url": "file:///analysis/reports/SAMHD1_AF3_Phosphorylation_Claude_Science_Briefing.md"
     },
     "atlas": {
-      "finding": "Heterozygous A565T modeling suggests preservation of basal allosteric catalytic core under nucleotide saturation (~50% dNTPase capacity), with simulated asymmetric latch torsional mismatch upon Thr592 phosphorylation (Dist_CTD_A2 deficit 4.4 Å, pLDDT -4.9) supporting an in-silico hypothesis of dominant-negative uncoupling of PTM-dependent replication fork protection, pending prospective biochemical validation"
+      "finding": "Heterozygous A565T modeling suggests preservation of basal allosteric catalytic core under nucleotide saturation (~50% dNTPase capacity). An earlier AlphaFold 3 reading of an asymmetric C-terminal torsional mismatch on Thr592 phosphorylation, proposed as dominant-negative uncoupling of PTM-dependent replication fork protection, was withdrawn as a specific mechanism after the later MD and free-energy work (residue 565 is not an interface residue and the Thr565-Cys554 contact carries almost none of the A565T cost). The question stays open: the tetramer folds with the substitution, and the computed energy and packing changes with only one substituted chain leave a partial and/or conformational dominant-negative effect possible, but what the extra energy represents is not yet characterized"
     }
   },
   "[64]": {
