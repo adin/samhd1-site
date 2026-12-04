@@ -50,9 +50,11 @@ so a partial or conformational dominant-negative effect remains possible.
 **What the lab work shows (established):** In cell-line work from a 2022
 doctoral dissertation (LMU München), A565T lowered SAMHD1 protein roughly
 2.4-fold and sensitised cells to ara-C to about the level seen in SAMHD1
-knockout cells, a loss-of-function readout. dNTPase activity itself was not
-assayed directly. That is cell-line data; it has not yet been confirmed in primary human cells from a heterozygous
-carrier.
+knockout cells, a loss-of-function readout. Levels of the active drug
+metabolite ara-CTP, which SAMHD1 normally breaks down, rose in those cells as
+well, which fits less hydrolysis; dNTP pools themselves were not measured for
+this variant. That is cell-line data; it has not yet been confirmed in primary
+human cells from a heterozygous carrier.
 
 **Haploinsufficiency vs. dominant-negative (open question):** We currently
 model the variant as acting through **haploinsufficiency** — one good copy is
