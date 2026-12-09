@@ -115,7 +115,7 @@ The grammar is plain enough to write by hand:
 | [`#state=vbit4&tour=loop-a`](/atlas/#state=vbit4&tour=loop-a){ target="_blank" } | the Loop A tour, rendered in the VBIT-4 state |
 
 (All relative to `/atlas/` — the full link is
-`https://glasscannonfoundation.org/atlas/#tour=loop-a` and so on.)
+`https://glasscannonproject.org/atlas/#tour=loop-a` and so on.)
 
 A shared **route** carries its full chain of molecules rather than a position in
 the route list, so the link keeps meaning the same argument as the atlas grows.

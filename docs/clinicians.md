@@ -136,4 +136,4 @@ change what it is possible to claim.
 We are also glad to be told we are wrong. If a link above opens a view you think
 is unsupported, say which arrow and why — the grades exist to be challenged.
 
-[**contact@glasscannonfoundation.org**](mailto:contact@glasscannonfoundation.org)
+[**contact@glasscannonproject.org**](mailto:contact@glasscannonproject.org)

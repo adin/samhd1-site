@@ -64,7 +64,7 @@ plugins:
       archive_date_format: MMMM yyyy
   - rss:
       match_path: blog/posts/.*
-      image: https://glasscannonfoundation.org/assets/mark.png
+      image: https://glasscannonproject.org/assets/mark.png
       date_from_meta:
         as_creation: date
       categories:
@@ -97,5 +97,5 @@ extra:
       link: feed_rss_created.xml
       name: RSS feed
     - icon: fontawesome/solid/envelope
-      link: mailto:contact@glasscannonfoundation.org
-      name: contact@glasscannonfoundation.org
+      link: mailto:contact@glasscannonproject.org
+      name: contact@glasscannonproject.org
