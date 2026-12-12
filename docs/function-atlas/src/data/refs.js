@@ -746,5 +746,18 @@ export const REFS = {
       "finding": "SUMOylation at K595 is required for a dNTPase-independent antiviral activity in non-cycling cells; cyclin/CDK phosphorylation of T592 in cycling cells antagonizes this antiviral activity (the two modifications are not shown to exclude each other)",
       "note": "Abstract read via PubMed (PMC8319325); names K595 only. The 2020 bioRxiv version (10.1101/2020.06.04.133439) is the preprint. Claims about K469/K622 poly-SUMO chains under MG132 were not verified from the abstract."
     }
+  },
+  "[73]": {
+    "bibliography": {
+      "short": "Yang H et al. 2023 - J Biol Chem",
+      "full": "Yang H, Espada CE, Phillips S, Martinez N, Kenney AD, Yount JS, Xiong Y, Wu L. The host antiviral protein SAMHD1 suppresses NF-κB activation by interacting with the IKK complex during inflammatory responses and viral infection. J Biol Chem. 2023;299(6):104750.",
+      "url": "https://doi.org/10.1016/j.jbc.2023.104750",
+      "doi": "10.1016/j.jbc.2023.104750",
+      "pmid": "37100289"
+    },
+    "atlas": {
+      "finding": "SAMHD1 binds IKKα and IKKβ and suppresses IKKα/β/γ and IκBα phosphorylation after LPS or Sendai virus in THP-1 cells; the HD domain mediates binding and SAMHD1 reduces TAK1 association with IKKα/β",
+      "note": "Full text read 2026-12-12. THP-1 knockout/knock-in plus endogenous co-IP and recombinant in vitro binding; domain mapping and TAK1 displacement are HEK293T overexpression only. No primary cells, no heterozygous or A565T data."
+    }
   }
 };

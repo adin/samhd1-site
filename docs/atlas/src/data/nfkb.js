@@ -932,7 +932,8 @@ export const edges = [
     ],
     "evidence": "S",
     "refs": [
-      "wang2018"
+      "wang2018",
+      "yang2023ikk"
     ],
     "evidence_tier": "L4_primary_human",
     "interaction_type": "allosteric_suppression",

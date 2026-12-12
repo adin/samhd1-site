@@ -624,7 +624,7 @@ export const FUNCTIONS = [
     "criticality": "Critical",
     "impact": "Severe",
     "priority": "Most Urgent",
-    "relevance": "Pro-inflammatory signaling pathway normally restrained by SAMHD1 physical interaction with NF-κB subunits (p50/p65); loss of restraint causes constitutive cascade activation and chronic sterile inflammation resembling autoimmune disease. Columbia 2025 ME/CFS study shows heightened innate immune responses with elevated IL-6, IL-1β, TNF-α, and IFN-γ — directly consistent with unrestrained NF-κB pathway activation upon SAMHD1 impairment",
+    "relevance": "Pro-inflammatory signaling pathway normally restrained by SAMHD1. Chen 2018 reported SAMHD1 interacting with NF-κB subunits (p50/p65); Yang 2023 adds a second, upstream point of restraint, SAMHD1 binding IKKα and IKKβ and lowering IKK and IκBα phosphorylation in THP-1 cells (domain mapping and TAK1 displacement in HEK293T only); loss of restraint causes constitutive cascade activation and chronic sterile inflammation resembling autoimmune disease. Columbia 2025 ME/CFS study shows heightened innate immune responses with elevated IL-6, IL-1β, TNF-α, and IFN-γ — directly consistent with unrestrained NF-κB pathway activation upon SAMHD1 impairment",
     "rationale": "Master inflammatory signaling cascade; modeled A565T haploinsufficiency is hypothesized to relieve SAMHD1-mediated restraint, promoting chronic NF-κB pathway activation. Columbia 2025 study confirms ME/CFS patients have 'screaming baseline immune activation' with elevated cytokines — providing clinical phenotype correlation consistent with unrestrained NF-κB signaling as a hypothesized ME/CFS disease mechanism",
     "locEvidence": "S",
     "domain": "immune",
@@ -634,7 +634,8 @@ export const FUNCTIONS = [
     "refs": [
       "[16]",
       "[33]",
-      "[34]"
+      "[34]",
+      "[73]"
     ],
     "layer": 3,
     "evidence_tier": "L3_cell_line",
