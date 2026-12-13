@@ -1232,29 +1232,7 @@ export const edges = [
     "refs": [
       "yang2023ikk"
     ],
-    "detail": "EVIDENCE SPLIT. Demonstrated in THP-1 (grade S): SAMHD1 knockout raised LPS- and Sendai-virus-induced phosphorylation of IKKβ (and IKKα, IKKγ) and of IκBα, and knock-in reduced it. Endogenous SAMHD1 co-immunoprecipitates with IKKβ and recombinant SAMHD1 binds purified IKKβ directly in vitro. HEK293T overexpression only (grade G, imported mechanism): the SAMHD1 HD domain and the IKKβ ubiquitin-like domain are required for binding, and SAMHD1 reduces TAK1 co-immunoprecipitation with IKKβ, so competition with TAK1 at the IKK complex is the authors' proposed mechanism, not shown in THP-1. Not tested: primary cells, heterozygous SAMHD1 or A565T; reading this as higher resting NF-κB tone in A565T carriers is inference (grade I). IKKε (Loop A, IRF7/IFN-I arm) and IKKα/β (Loop B, NF-κB/NLRP3 priming) are separate programmes that SAMHD1 restrains at the same kinase layer, not one shared pathway.",
-    "evidence_tier": "L3_cell_line",
-    "interaction_type": "allosteric_suppression",
-    "cellContextNote": "Added 2026-12-12 from Yang 2023 (THP-1 knockout/knock-in plus HEK293T mapping). Restricted to monocyte/macrophage because THP-1 is the only SAMHD1-relevant system tested; no microglia, ipsc or dendritic-cell data in the paper.",
-    "cell_context": [
-      "monocyte",
-      "macrophage"
-    ]
-  },
-  {
-    "from": "samhd1",
-    "to": "ikka",
-    "kind": "inhibit",
-    "label": "SAMHD1 binds IKKα and suppresses its phosphorylation",
-    "pathways": [
-      "samhd1",
-      "nfkb"
-    ],
-    "evidence": "S",
-    "refs": [
-      "yang2023ikk"
-    ],
-    "detail": "EVIDENCE SPLIT. Demonstrated in THP-1 (grade S): SAMHD1 knockout raised phosphorylation of IKKα after LPS or Sendai virus. Endogenous SAMHD1 co-immunoprecipitates with IKKα and recombinant SAMHD1 binds purified IKKα directly in vitro. HEK293T overexpression only (grade G): the SAMHD1 HD domain and the IKKα kinase domain are required for binding, and SAMHD1 reduces TAK1 co-immunoprecipitation with IKKα (not shown in THP-1). Whether this touches the non-canonical IKKα arm was not tested. Not tested: primary cells, heterozygous SAMHD1 or A565T (any A565T reading is grade I inference).",
+    "detail": "EVIDENCE SPLIT. Demonstrated in THP-1 (grade S): SAMHD1 knockout raised LPS- and Sendai-virus-induced phosphorylation of IKKβ (and IKKα, IKKγ) and of IκBα, and knock-in reduced it. Endogenous SAMHD1 co-immunoprecipitates with IKKβ and recombinant SAMHD1 binds purified IKKβ directly in vitro. Also demonstrated, but in HEK293T overexpression only (grade S, cell-line system; not shown in THP-1): the SAMHD1 HD domain and the IKKβ ubiquitin-like domain are required for binding, and SAMHD1 reduces TAK1 co-immunoprecipitation with IKKβ. INTERPRETATION, not an observation: the authors propose competition with TAK1 at the IKK complex. Not tested: primary cells, heterozygous SAMHD1 or A565T; reading this as higher resting NF-κB tone in A565T carriers is inference (grade I). IKKε (Loop A, IRF7/IFN-I arm) and IKKα/β (Loop B, NF-κB/NLRP3 priming) are separate programmes that SAMHD1 restrains at the same kinase layer, not one shared pathway.",
     "evidence_tier": "L3_cell_line",
     "interaction_type": "allosteric_suppression",
     "cellContextNote": "Added 2026-12-12 from Yang 2023 (THP-1 knockout/knock-in plus HEK293T mapping). Restricted to monocyte/macrophage because THP-1 is the only SAMHD1-relevant system tested; no microglia, ipsc or dendritic-cell data in the paper.",
