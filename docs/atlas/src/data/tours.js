@@ -63,8 +63,8 @@ export const TOURS = [
     steps: [
       {
         title: 'A different route out of the same organelle',
-        text: 'Excess cytosolic dNTPs flood PNC1/PNC2 on the INNER membrane. The matrix pool is perturbed, POLG loses ' +
-              'fidelity and stalls, and uncontrolled mtDNA neosynthesis yields an oxidised product.',
+        text: 'Excess cytosolic dNTPs flood PNC1/PNC2 on the INNER membrane. The excess becomes substrate: POLG ' +
+              'mtDNA neosynthesis runs ahead of salvage, and the newly made mtDNA yields an oxidised product.',
         focus: 'mitochondrion',
         nodes: ['dntp-pool', 'pnc1', 'pnc2', 'mito-dntp', 'polg'], layers: ['mito', 'metabolic', 'samhd1'],
       },

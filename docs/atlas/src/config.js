@@ -56,6 +56,14 @@
  *   detail: '...',                      // optional
  *   refs: ['rabinowitz2025'],
  *   bend: 0.18,                         // optional — curve amount, default 0.12
+ *   sign: -1,                           // optional — the edge's FUNCTIONAL polarity, overriding the
+ *                                       // kind's default (+1 / −1 / 0). `kind` names the mechanism;
+ *                                       // `sign` says what it does to the target's activity. Set it only
+ *                                       // where the two differ: IKK *phosphorylates* IκBα, and that
+ *                                       // phosphorylation sends IκBα to the proteasome, so the edge is
+ *                                       // kind 'phos', sign −1. Always read polarity through edgeSign().
+ *   signNote: '...',                    // required whenever `sign` is set — why the effect differs from
+ *                                       // the kind's default (issue #181).
  *   // + evidence_tier / evidenceTierNote / cell_context / cellContextNote / kinetics / db_xrefs /
  *   // interaction_type, all as documented on NODE above — every one applies to edges identically.
  * }
@@ -259,7 +267,8 @@ export const PATHWAYS = {
 };
 
 // ── Edge kinds ──────────────────────────────────────────────────────────
-// `sign` is the edge's polarity, and it is what lets the cascade navigator
+// `sign` here is each kind's DEFAULT polarity; an edge may override it with its
+// own `sign` (see the EDGE schema above and edgeSign() below). It is the polarity and it is what lets the cascade navigator
 // reason rather than merely walk. A route's net effect is the PRODUCT of its
 // signs, so `a565t ⊣ samhd1 ⊣ irf7` is a double negative — losing a brake on a
 // brake INCREASES IRF7. Without this, every traced route would read as
@@ -282,6 +291,18 @@ export const EDGE_KINDS = {
   // of silently counting as an activation, and the influence propagation stops at it.
   associate:   { color: 0x8a94a6, head: 'none',  label: 'associates with (sign unknown)', sign: 0, dashed: true },
 };
+
+/**
+ * The functional polarity of one edge: its own `sign` when it has one, else its
+ * kind's default. Every consumer that multiplies signs along a route (activity
+ * propagation, the cascade navigator, the exported model) must go through this,
+ * never `EDGE_KINDS[e.kind].sign` directly — a mechanism kind such as 'phos' or
+ * 'bind' does not fix the direction of its effect (issue #181).
+ */
+export function edgeSign(e) {
+  if (typeof e?.sign === 'number') return e.sign;
+  return EDGE_KINDS[e?.kind]?.sign ?? 1;
+}
 
 export const EVIDENCE = {
   S: { label: 'Demonstrated in SAMHD1 systems', color: 0x46d18a },
@@ -315,15 +336,16 @@ export const SETTINGS = {
 export const STREAMS = {
   purple: {
     label: 'PURPLE — dNTPase direct', color: 0x9b6bff, evidence: 'I', source: true,
-    vectors: '#1 PNC1/PNC2 transporter overload · #2 POLG stalling',
+    vectors: '#1 PNC1/PNC2 transporter overload · #2 POLG neosynthesis',
     summary: 'Cytosolic dNTP excess is pushed into the matrix, wrecks mtDNA replication, and the oxidised product becomes an NLRP3 ligand.',
     mechanism: [
       'This is the stream that runs entirely on nucleotide chemistry. dNTPase failure raises the cytosolic pool ' +
       'by 40–60% with a disproportionate dGTP skew, and that excess floods the PNC1 (SLC25A33) and PNC2 (SLC25A36) ' +
       'carriers in the inner mitochondrial membrane.',
-      'A perturbed matrix pool is worse than a large one: POLG fidelity and processivity both degrade when the ' +
-      'four dNTPs are out of ratio, especially with excess dGTP. The polymerase stalls, mtDNA strand breaks ' +
-      'accumulate, and the uncontrolled neosynthesis that follows yields an OXIDISED product.',
+      'The excess becomes substrate. Liu 2026 showed it drives mtDNA NEOSYNTHESIS, bypassing CMPK2 salvage, with ' +
+      'POLG expression unchanged, and the newly made mtDNA yields an OXIDISED product. A pool out of ratio, ' +
+      'especially with excess dGTP, may also cost POLG fidelity and processivity (stalling, strand breaks), but ' +
+      'that route is less well established and is not drawn as an edge.',
       'The species matters. ox-mtDNA is the direct NLRP3 ligand — it is not what activates cGAS. That is the ' +
       'BLUE stream, using a different escape route and a different sensor. Same organelle, parallel mechanisms.',
     ],
@@ -380,13 +402,13 @@ export const STREAMS = {
   gold: {
     label: 'GOLD — dG catabolism', color: 0xe0b53a, evidence: 'I', source: true,
     vectors: '#11 MSU crystal formation — the dG catabolism feedforward',
-    summary: 'The same dGTP excess that stalls POLG is also catabolised to urate, and the crystals hit an NLRP3 already primed.',
+    summary: 'The same dGTP excess that feeds POLG neosynthesis is also catabolised to urate, and the crystals hit an NLRP3 already primed.',
     mechanism: [
       'Excess cytosolic dGTP enters purine catabolism and ends at uric acid, because humans lack uricase. Urate ' +
       'retention permits monosodium urate crystal formation in the cytosol — the classic gout ligand, arriving here ' +
       'from a nucleotide-metabolism defect rather than from diet.',
       'This is a feedforward trap: ONE genetic lesion generates both NLRP3 ligands. dGTP excess yields ox-mtDNA ' +
-      'through POLG stalling (PURPLE) and MSU crystals through catabolism (GOLD), driving a single sensor from two ' +
+      'through POLG neosynthesis (PURPLE) and MSU crystals through catabolism (GOLD), driving a single sensor from two ' +
       'directions. And because cGAS–STING has already primed NLRP3 via NF-κB, the crystals hit a sensitised target ' +
       'with synergistically greater IL-1β/IL-18 output.',
       'Honest caveat: MSU crystal presence in SAMHD1-null cells has not been confirmed by peer-reviewed primary ' +
@@ -515,7 +537,7 @@ export const STREAMS = {
       'that closes into a loop.',
       'Signal 1: mtROS → NF-κB → the κB target set, which contains NLRP3 itself, pro-IL-1β, IL-6, IL-23 and TNF. ' +
       'Only then does signal 2 matter, and there are two of them arriving in parallel from one lesion: OXIDISED ' +
-      'mtDNA, the product of dNTP overload stalling POLG and distinct from the unoxidised fragments feeding Loop A; ' +
+      'mtDNA, the product of dNTP overload driving POLG neosynthesis and distinct from the unoxidised fragments feeding Loop A; ' +
       'and MSU crystals, arriving from excess dGTP through purine catabolism to urate, because humans lack uricase. ' +
       'One genetic lesion, two ligands, one sensor.',
       'NLRP3 nucleates a single ASC speck, caspase-1 autoprocesses on it and cleaves pro-IL-1β and pro-IL-18, and ' +

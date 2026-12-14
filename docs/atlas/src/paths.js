@@ -35,7 +35,7 @@
  */
 
 import { EDGES, NODE_BY_ID } from './data/index.js';
-import { EDGE_KINDS } from './config.js';
+import { EDGE_KINDS, edgeSign } from './config.js';
 
 const EV_RANK = { S: 0, G: 1, I: 2 };
 const GRADES = ['S', 'G', 'I'];
@@ -60,9 +60,9 @@ function summarise(steps) {
   let inhibitions = 0;
 
   for (const e of steps) {
-    const kind = EDGE_KINDS[e.kind];
-    sign *= kind.sign ?? 1;
-    if ((kind.sign ?? 1) < 0) inhibitions++;
+    const s = edgeSign(e);
+    sign *= s;
+    if (s < 0) inhibitions++;
     worst = Math.max(worst, EV_RANK[e.evidence] ?? 2);
     if (e.loop) loops.add(e.loop);
   }

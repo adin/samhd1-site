@@ -241,7 +241,7 @@ export const nodes = [
   {
     "id": "ikka",
     "label": "IKKα",
-    "full": "Inhibitor of κB kinase alpha (CHUK) — the non-canonical catalytic subunit",
+    "full": "Inhibitor of κB kinase alpha (CHUK) — NIK-activated homodimer of the NON-CANONICAL arm (p100 → p52). Its canonical-complex role is the separate node ikka-canon.",
     "compartment": "cytosol",
     "klass": "kinase",
     "pathways": [
@@ -258,6 +258,38 @@ export const nodes = [
     "evidence_tier": "L1_in_silico",
     "evidenceTierNote": "Fixed 2026-09-14 (cell_context topical-fit literature audit): zero refs -- config.js caps a zero-refs entry at L1_in_silico.",
     "cellContextNote": "Fixed 2026-09-14 (cell_context topical-fit literature audit): cd4_tcell dropped -- none of this file's 5 citations (betrancourt2026, bjork2025, wang2018/Chen2018, swanson2019, che2025) resolve a T-cell-intrinsic finding; betrancourt2026 is myeloid BMDM/lines, bjork2025 structurally excludes T cells (T-cell help replaced by CD40L-feeder fibroblasts), wang2018/Chen2018 is THP-1/primary human macrophages, che2025 is unresolved PBMC. Unlike mito.js/retro.js this file has no ipsc basis to swap in either -- no stem-cell citation anywhere here. See analysis/handoffs/HANDOFF_2026-09-12_cell_context_topical_fit_audit.md.",
+    "cell_context": [
+      "monocyte",
+      "macrophage",
+      "microglia",
+      "dendritic_cell"
+    ],
+    "db_xrefs": {
+      "uniprot": "O15111",
+      "ensembl": "ENSG00000213341",
+      "hgnc": "HGNC:1974"
+    }
+  },
+  {
+    "id": "ikka-canon",
+    "label": "IKKα (IKK complex)",
+    "full": "Inhibitor of κB kinase alpha (CHUK) acting inside the canonical IKKα:IKKβ:NEMO complex — the same protein as ikka, in a different signalling state",
+    "compartment": "cytosol",
+    "klass": "kinase",
+    "pathways": [
+      "nfkb"
+    ],
+    "pos": [
+      -18,
+      -30,
+      20
+    ],
+    "lod": 2,
+    "evidence": "G",
+    "summary": "IKKα as a TAK1-activated, NEMO-dependent partner of IKKβ: phosphorylates IκBα and IRF7 and feeds the A20 / PIAS1 termination steps. It does not process p100.",
+    "detail": "Split from ikka 2026-12-13 (issue #181). One IKKα node held two signalling states: the NIK-driven homodimer that processes p100 to p52 (non-canonical, → RelB → BAFF) and the subunit of the canonical IKK complex that TAK1 activates. Because the activity engine follows every edge, any perturbation of the canonical kinases (IKKβ, TAK1, CYLD) then leaked into the non-canonical arm and reached BAFF. Keeping the two states as two nodes is the same fix as the POLG split: one meaning per node. Both carry CHUK's identifiers on purpose — this is a state split, not a duplicate entity, so a proximity measure that merges by identifier should treat them as one protein.",
+    "evidence_tier": "L1_in_silico",
+    "evidenceTierNote": "New state node, no refs of its own: the tier is the zero-refs cap. Its edges carry their own refs and tiers.",
     "cell_context": [
       "monocyte",
       "macrophage",
@@ -677,17 +709,45 @@ export const edges = [
     ]
   },
   {
+    "from": "isg-set",
+    "to": "baff",
+    "kind": "produce",
+    "label": "BAFF (TNFSF13B) is interferon-inducible in monocytes",
+    "pathways": [
+      "isg",
+      "nfkb"
+    ],
+    "evidence": "G",
+    "refs": [
+      "gomez2015baff",
+      "brkic2013baff"
+    ],
+    "detail": "Type I IFN released by pDCs induces BAFF expression and secretion in primary human classical and intermediate monocytes (Gomez 2015); serum from IFN-signature-positive Sjögren's patients induces BAFF mRNA in a monocytic line, and monocyte BAFF tracks the IFN score (Brkic 2013). This is the route the baff node's own text already describes (\"elevated across interferonopathies\"; amlexanox lowers BAFF by lowering IFN, bjork2025) but the atlas had no edge for: until 2026-12-13 BAFF could only be reached through RelB. Not SAMHD1-specific (G).",
+    "evidence_tier": "L4_primary_human",
+    "evidenceTierNote": "Added 2026-12-13 (issue #181). gomez2015baff is primary human monocytes; brkic2013baff is patient serum on a monocytic line plus patient monocytes.",
+    "interaction_type": "transcriptional_induction",
+    "cell_context": [
+      "monocyte"
+    ]
+  },
+  {
     "from": "tbk1",
     "to": "nik",
-    "kind": "activate",
-    "label": "TBK1/IKKε cross-talk into the non-canonical arm",
+    "kind": "degrade",
+    "sign": 0,
+    "signNote": "The mechanism is a brake (Jin 2012: TBK1 phosphorylates NIK for degradation), so the old + was wrong. It is held at 0 rather than −1 because the evidence is B-cell (mouse) only and this atlas's NF-κB nodes are myeloid. At −1 the activity engine's strongest-route rule lets this short B-cell route outrank the IFN → BAFF route, and predicts amlexanox RAISES BAFF, the opposite of what bjork2025 measured in human PBMC. Revisit with myeloid NIK data (issue #181).",
+    "label": "TBK1 phosphorylates NIK → NIK degradation (brake on the non-canonical arm)",
     "pathways": [
       "nfkb",
       "ankib1"
     ],
-    "evidence": "I",
-    "evidence_tier": "L1_in_silico",
-    "interaction_type": "catalytic_activation",
+    "evidence": "G",
+    "refs": [
+      "jin2012tbk1"
+    ],
+    "evidence_tier": "L3_cell_line",
+    "evidenceTierNote": "Re-signed 2026-12-13 (issue #181): was activate / I / no refs (\"TBK1/IKKε cross-talk into the non-canonical arm\"). Jin 2012 (Nat Immunol 13:1101) shows the opposite: TBK1 phosphorylates NIK and triggers its degradation, so TBK1 is a negative regulator of non-canonical NF-κB (B-cell-specific TBK1 deletion in mice raises p52 / IgA). The + sign had routed every MAVS → TRAF3 → TBK1 signal into RelB and BAFF. Mouse B cells and cell lines, not SAMHD1-specific: G / L3.",
+    "interaction_type": "phosphorylation_degradation",
     "cellContextNote": "Fixed 2026-09-14 (cell_context topical-fit literature audit): converged with this edge's own endpoint nodes -- cd4_tcell dropped (no T-cell basis in this file's citations, see the node-level note for the full reasoning), dendritic_cell added (batch-authoring artifact, same pattern as retro.js/sensing.js/ifn.js).",
     "cell_context": [
       "monocyte",

@@ -2059,6 +2059,8 @@ export const edges = [
     "from": "k11ub",
     "to": "ankib1",
     "kind": "ubiq",
+    "sign": 0,
+    "signNote": "ANKIB1 auto-ubiquitination, with its consequence (degradation or not) explicitly not modelled. A + closed an ankib1 → k11ub → ankib1 self-amplifying loop that no source shows (issue #181).",
     "label": "substrate 4 — auto-ubiquitination (degradation not shown)",
     "pathways": [
       "ankib1"
@@ -2278,6 +2280,8 @@ export const edges = [
     "from": "ikk",
     "to": "ikba",
     "kind": "phos",
+    "sign": -1,
+    "signNote": "IKK phosphorylates IκBα at Ser32/36, which marks it for K48 ubiquitination and proteasomal destruction, so the phosphorylation LOWERS IκBα. Read with ikba ⊣ nfkb, IKK raises NF-κB, as canonical signalling requires (issue #181).",
     "label": "Ser32/36 → K48-Ub → proteasome",
     "pathways": [
       "nfkb"

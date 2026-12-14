@@ -380,7 +380,7 @@ export const nodes = [
     "evidence": "G",
     "key": true,
     "summary": "Imports cytosolic (deoxy)nucleotides across the inner membrane into the matrix — including guanine, not only pyrimidines.",
-    "detail": "PNC1 sits at the intersection of BOTH loops: it feeds the matrix dNTP pool that stalls POLG (→ ox-mtDNA → NLRP3, Loop B), and its upregulation independently drives mtDNA synthesis and VDAC1 oligomerisation via mtROS (→ cGAS, Loop A). That makes it the only node in the study upstream of both NLRP3 and VDAC1.\n\nThe name is misleading and the distinction matters here. Di Noia 2014 reconstituted both carriers in proteoliposomes: SLC25A33 antiports uracil, thymine and cytosine (deoxy)nucleoside di- and triphosphates — and BOTH carriers also transport guanine (deoxy)nucleotides, though neither transports adenine. That is what licenses this atlas to route a dGTP-SKEWED cytosolic pool through carriers named for pyrimidines. Without it the purple stream would have a chemical gap at exactly its load-bearing step.",
+    "detail": "PNC1 sits at the intersection of BOTH loops: it feeds the matrix dNTP pool that drives POLG neosynthesis (→ ox-mtDNA → NLRP3, Loop B), and its upregulation independently drives mtDNA synthesis and VDAC1 oligomerisation via mtROS (→ cGAS, Loop A). That makes it the only node in the study upstream of both NLRP3 and VDAC1.\n\nThe name is misleading and the distinction matters here. Di Noia 2014 reconstituted both carriers in proteoliposomes: SLC25A33 antiports uracil, thymine and cytosine (deoxy)nucleoside di- and triphosphates — and BOTH carriers also transport guanine (deoxy)nucleotides, though neither transports adenine. That is what licenses this atlas to route a dGTP-SKEWED cytosolic pool through carriers named for pyrimidines. Without it the purple stream would have a chemical gap at exactly its load-bearing step.",
     "samhd1": "Cytosolic dNTP excess from dNTPase failure floods PNC1/PNC2. Arm 10 tests this with PLP (vitamin B6), which inhibits SLC25A33 transport and is clinically trivial to obtain. The bifurcating prediction is the sharpest experiment in the study: suppress Loop B only → the loops are independently gated; suppress both → PNC1-driven mtROS is the dominant driver of VDAC1 oligomerisation.",
     "drugs": [
       "plp"
@@ -677,7 +677,7 @@ export const nodes = [
   {
     "id": "polg",
     "label": "POLG",
-    "full": "DNA polymerase gamma — the only mtDNA replicase",
+    "full": "DNA polymerase gamma — the only mtDNA replicase (here: its neosynthesis output)",
     "compartment": "mitochondrion",
     "klass": "enzyme",
     "pathways": [
@@ -691,8 +691,8 @@ export const nodes = [
     ],
     "lod": 1,
     "evidence": "I",
-    "summary": "Fidelity and processivity both degrade when the matrix dNTP pool is skewed, especially by excess dGTP.",
-    "detail": "POLG stalling produces mtDNA strand breaks, and the uncontrolled neosynthesis that follows yields the OXIDISED product — ox-mtDNA — which is the NLRP3 ligand. This is the purple stream.",
+    "summary": "Read as POLG's mtDNA neosynthesis output: excess matrix dNTPs drive it (Liu 2026), and the newly made mtDNA is what gets oxidised.",
+    "detail": "Liu 2026 (Science 391:eadq9006): cytosolic dNTPs accumulating behind disabled SAMHD1 reach the matrix and supply building blocks for mtDNA NEOSYNTHESIS, bypassing CMPK2 salvage; POLG1/2 expression is unchanged, so the drive is substrate, not more enzyme. The newly made mtDNA yields the OXIDISED product — ox-mtDNA — which is the NLRP3 ligand. This is the purple stream.\n\nThis node carries ONE meaning on every edge: POLG's neosynthesis output (issue #181 — it previously meant POLG function on its input edge and the stalled state on its outputs, which inverted Loop B). A second, less-established route — a skewed pool, especially excess dGTP, costing POLG fidelity and processivity (stalling, strand breaks; Elpeleg 2008, Plaza-G 2026) — is not drawn as an edge. If it is ever added, give it its own node (e.g. polg-stall) rather than reusing this one.",
     "refs": [
       "elpeleg2008",
       "liu2026nlrp3",
@@ -762,7 +762,7 @@ export const nodes = [
     ],
     "lod": 2,
     "evidence": "G",
-    "summary": "The rest of the mtDNA replisome; stalls with POLG when nucleotide supply is unbalanced.",
+    "summary": "The rest of the mtDNA replisome; replicates alongside POLG; may stall with it when nucleotide supply is unbalanced.",
     "evidence_tier": "L1_in_silico",
     "evidenceTierNote": "Fixed 2026-09-14 (cell_context topical-fit literature audit follow-up): zero refs -- config.js caps a zero-refs entry at L1_in_silico. (Tier already correct; this note documents why, closing a gap Jules PR review caught on ifn.js and that also applied here.)",
     "cell_context": [
@@ -856,7 +856,7 @@ export const nodes = [
     "lod": 1,
     "evidence": "S",
     "key": true,
-    "summary": "Product of dNTP overload → POLG stalling → uncontrolled mtDNA neosynthesis, oxidised in situ. Activates NLRP3, NOT cGAS.",
+    "summary": "Product of dNTP overload → POLG mtDNA neosynthesis, oxidised in situ. Activates NLRP3, NOT cGAS.",
     "detail": "This species distinction is the correction at the heart of the project's mitochondrial manuscript. ox-mtDNA is the direct NLRP3 ligand demonstrated in SAMHD1-null and obese macrophages (Loop B). It is NOT the species that drives the ISG signature — that is the unoxidised/mixed fragment pool escaping through VDAC1 (Loop A). Same organelle, different oxidation state, different sensor, different loop, different rescue point.",
     "refs": [
       "liu2026nlrp3",
@@ -1383,42 +1383,6 @@ export const nodes = [
       "microglia",
       "ipsc"
     ]
-  },
-  {
-    "id": "pnc1-dntp-bypass",
-    "label": "PNC1/PNC2 dNTP Bypass",
-    "full": "Mitochondrial pyrimidine nucleotide carrier 1/2 (SLC25A33 / SLC25A36) import bypass",
-    "compartment": "mitochondrion",
-    "klass": "metabolite",
-    "pathways": [
-      "mito",
-      "metabolic"
-    ],
-    "pos": [
-      46,
-      12,
-      24
-    ],
-    "lod": 1,
-    "evidence": "S",
-    "refs": [
-      "liu2026nlrp3"
-    ],
-    "evidence_tier": "L4_primary_human",
-    "evidenceTierNote": "Added the missing citation 2026-09-12 -- this node's own detail text already described Liu 2026's finding but never actually listed it in refs. liu2026nlrp3 includes a human-cell arm alongside zebrafish/mouse, per its own bibliography entry.",
-    "cell_context": [
-      "monocyte",
-      "macrophage",
-      "microglia",
-      "ipsc"
-    ],
-    "kinetics": {
-      "dGTP_Vmax_nmol_min_mg": 3.8,
-      "Km_cytosolic_dGTP_uM": 12
-    },
-    "summary": "Cytosolic dNTP excess floods PNC1/PNC2, bypassing CMPK2 salvage and causing matrix pool asymmetry.",
-    "detail": "Liu 2026 (Science 391:eadq9006) demonstrated that cytosolic dNTP accumulating behind disabled SAMHD1 is transported into mitochondria via SLC25A33/36, supplying excess substrate for aberrant mtDNA neosynthesis.",
-    "samhd1": "Direct consequence of SAMHD1 dNTPase failure; the metabolic bridge between cytosolic dNTP excess and mitochondrial matrix DNA damage."
   }
 ];
 
@@ -1472,17 +1436,19 @@ export const edges = [
   {
     "from": "mito-dntp",
     "to": "polg",
-    "kind": "inhibit",
-    "label": "dGTP skew impairs fidelity + processivity",
+    "kind": "drive",
+    "label": "excess matrix dNTPs supply building blocks for mtDNA neosynthesis",
     "pathways": [
       "mito"
     ],
-    "evidence": "I",
+    "evidence": "S",
+    "loop": "B",
     "refs": [
-      "elpeleg2008"
+      "liu2026nlrp3"
     ],
-    "evidence_tier": "L1_in_silico",
-    "interaction_type": "allosteric_suppression",
+    "evidence_tier": "L4_primary_human",
+    "evidenceTierNote": "Re-signed 2026-12-13 (issue #181): was inhibit / I / elpeleg2008 (\"dGTP skew impairs fidelity + processivity\"). Liu 2026 shows the demonstrated step is a positive drive: cytosolic dNTPs reaching the matrix supply building blocks for mtDNA neosynthesis, bypassing CMPK2 salvage (Samhd1-/- BMDMs: more EdU-labelled mtDNA, more full-length mtDNA after priming, fig. S9F-G; reversed by blocking dNTP transport), with no change in POLG1/2 expression (fig. S2). The inhibit edge made every SAMHD1 → mito-dntp → polg → ox-mtDNA → NLRP3 route read as SAMHD1 RAISING NLRP3, the opposite of Liu 2026. The fidelity/stalling idea is kept in the polg node text as a secondary, less-established route, without an edge.",
+    "interaction_type": "substrate_supply",
     "cellContextNote": "Fixed 2026-09-12 (cell_context topical-fit literature audit): cd4_tcell was this atlas's default template token, not per-edge judgment -- no citation in this file supports CD4 T-cell involvement in this intracellular organelle mechanism. Corrected to ipsc, matching this edge's own endpoint nodes' cell_context and the file's SAMHD1 iPSC-derived-myeloid modeling platform (see analysis/handoffs/HANDOFF_2026-09-12_cell_context_topical_fit_audit.md).",
     "cell_context": [
       "monocyte",
@@ -1494,15 +1460,19 @@ export const edges = [
   {
     "from": "polg",
     "to": "mtdna",
-    "kind": "degrade",
-    "label": "stalling → strand breaks",
+    "kind": "produce",
+    "label": "neosynthesis → more (newly made) mtDNA",
     "pathways": [
       "mito"
     ],
-    "evidence": "I",
-    "evidence_tier": "L1_in_silico",
-    "evidenceTierNote": "Fixed 2026-09-14 (cell_context topical-fit literature audit follow-up): zero refs -- config.js caps a zero-refs entry at L1_in_silico. (Tier already correct; this note documents why, closing a gap Jules PR review caught on ifn.js and that also applied here.)",
-    "interaction_type": "allosteric_suppression",
+    "evidence": "S",
+    "loop": "B",
+    "refs": [
+      "liu2026nlrp3"
+    ],
+    "evidence_tier": "L3_cell_line",
+    "evidenceTierNote": "Re-signed 2026-12-13 (issue #181): was degrade / I / zero refs (\"stalling → strand breaks\"), reading polg as the STALLED state while its other edges read it as working. Liu 2026: Samhd1-/- BMDMs carry more full-length mtDNA after LPS priming and more fragmentation after ATP (fig. S9G). That result is in primary mouse macrophages, so the tier is set below the L4 of the polg → ox-mtDNA edge; raise it if a human-cell panel is confirmed.",
+    "interaction_type": "biosynthesis",
     "cellContextNote": "Fixed 2026-09-12 (cell_context topical-fit literature audit): cd4_tcell was this atlas's default template token, not per-edge judgment -- no citation in this file supports CD4 T-cell involvement in this intracellular organelle mechanism. Corrected to ipsc, matching this edge's own endpoint nodes' cell_context and the file's SAMHD1 iPSC-derived-myeloid modeling platform (see analysis/handoffs/HANDOFF_2026-09-12_cell_context_topical_fit_audit.md).",
     "cell_context": [
       "monocyte",
@@ -1851,6 +1821,8 @@ export const edges = [
     "from": "etc-i",
     "to": "mtros",
     "kind": "produce",
+    "sign": 0,
+    "signNote": "Complex activity and mtROS output do not move together in one direction: reverse electron transport needs a highly active, polarised chain, while the inhibitors that feed this node (STAT1, NO, ceramide — gudz1997 shows ceramide's Complex III block RAISES H2O2) increase forward electron leak. With +, every inhibitor of the chain read as LOWERING mtROS, which put 37 SAMHD1 → … → NLRP3 routes on the wrong side. The node stays 'chain function' (its ΔΨm edge is correct); sign 0 until ETC dysfunction gets its own ROS route (issue #181).",
     "label": "reverse electron transport",
     "pathways": [
       "mito"
@@ -1911,6 +1883,8 @@ export const edges = [
     "from": "etc-iii",
     "to": "mtros",
     "kind": "produce",
+    "sign": 0,
+    "signNote": "Complex activity and mtROS output do not move together in one direction: reverse electron transport needs a highly active, polarised chain, while the inhibitors that feed this node (STAT1, NO, ceramide — gudz1997 shows ceramide's Complex III block RAISES H2O2) increase forward electron leak. With +, every inhibitor of the chain read as LOWERING mtROS, which put 37 SAMHD1 → … → NLRP3 routes on the wrong side. The node stays 'chain function' (its ΔΨm edge is correct); sign 0 until ETC dysfunction gets its own ROS route (issue #181).",
     "pathways": [
       "mito"
     ],
@@ -2745,46 +2719,6 @@ export const edges = [
       "microglia",
       "ipsc"
     ]
-  },
-  {
-    "from": "dntp-pool",
-    "to": "pnc1-dntp-bypass",
-    "kind": "drive",
-    "sign": "+",
-    "interaction_type": "metabolic_bypass_flux",
-    "evidence": "S",
-    "refs": [
-      "liu2026nlrp3"
-    ],
-    "evidence_tier": "L4_primary_human",
-    "cell_context": [
-      "monocyte",
-      "macrophage",
-      "microglia",
-      "ipsc"
-    ],
-    "loop": "B",
-    "label": "Cytosolic dNTP excess floods PNC1/PNC2"
-  },
-  {
-    "from": "pnc1-dntp-bypass",
-    "to": "mito-dntp",
-    "kind": "transport",
-    "sign": "+",
-    "interaction_type": "metabolic_bypass_flux",
-    "evidence": "S",
-    "refs": [
-      "liu2026nlrp3"
-    ],
-    "evidence_tier": "L4_primary_human",
-    "cell_context": [
-      "monocyte",
-      "macrophage",
-      "microglia",
-      "ipsc"
-    ],
-    "loop": "B",
-    "label": "Imports excess dNTP into matrix"
   }
 ];
 

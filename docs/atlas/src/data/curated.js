@@ -845,7 +845,7 @@ export const edges = [
   },
   {
     "from": "tak1",
-    "to": "ikka",
+    "to": "ikka-canon",
     "kind": "activate",
     "label": "MAP3K7 → CHUK",
     "pathways": [
@@ -859,7 +859,7 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "evidenceTierNote": "Curated-database fill 2026-11-11 (CP-0092): reactome row(s), mechanism 'enzymatic reaction,physical association', PMID 9744859, 11460167. Tier from the cited papers' MeSH (cell/animal system => L3 floor; otherwise L1).",
     "interaction_type": "protein_protein_activation",
-    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '+'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: MAP3K7 → CHUK (the atlas nodes are TAK1 / TAB1-3 → IKKα). Reviewer notes: Sol: TAK1 can activate IKKα within canonical IKK signaling, but this must not automatically activate the distinct NIK-dependent noncanonical pathway. DeepSeek: TAK1 phosphorylates both IKKα and IKKβ; canonical. Add. |",
+    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '+'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: MAP3K7 → CHUK (the atlas nodes are TAK1 / TAB1-3 → IKKα). Reviewer notes: Sol: TAK1 can activate IKKα within canonical IKK signaling, but this must not automatically activate the distinct NIK-dependent noncanonical pathway. DeepSeek: TAK1 phosphorylates both IKKα and IKKβ; canonical. Add. | | Moved 2026-12-13 from ikka to ikka-canon (issue #181): this is IKKα acting in the TAK1-activated, NEMO-dependent canonical IKK complex, not the NIK-driven non-canonical kinase. On the old node it let any IKK perturbation leak through ikka → relb → baff.",
     "cell_context": [
       "monocyte",
       "macrophage",
@@ -1136,7 +1136,7 @@ export const edges = [
     "cellContextNote": "Curated-database fill 2026-11-11: intersection of the two endpoint nodes' cell_context."
   },
   {
-    "from": "ikka",
+    "from": "ikka-canon",
     "to": "ikba",
     "kind": "inhibit",
     "label": "CHUK → NFKBIA",
@@ -1151,7 +1151,7 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "evidenceTierNote": "Curated-database fill 2026-11-11 (CP-0117): reactome,signor row(s), mechanism 'enzymatic reaction,phosphorylation', PMID 9315679, 9346241. Tier from the cited papers' MeSH (cell/animal system => L3 floor; otherwise L1).",
     "interaction_type": "inhibitory_phosphorylation",
-    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '-'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: CHUK → NFKBIA (the atlas nodes are IKKα → IκBα). Reviewer notes: Sol: IKKα phosphorylation can target IκBα for degradation, decreasing inhibitor abundance rather than positively activating the inhibitor. DeepSeek: IKKα can phosphorylate IκBα at S32/36, licensing its K48-ubiquitination and degradation; PMIDs 9315679/9346241 on-target.",
+    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '-'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: CHUK → NFKBIA (the atlas nodes are IKKα → IκBα). Reviewer notes: Sol: IKKα phosphorylation can target IκBα for degradation, decreasing inhibitor abundance rather than positively activating the inhibitor. DeepSeek: IKKα can phosphorylate IκBα at S32/36, licensing its K48-ubiquitination and degradation; PMIDs 9315679/9346241 on-target. | Moved 2026-12-13 from ikka to ikka-canon (issue #181): this is IKKα acting in the TAK1-activated, NEMO-dependent canonical IKK complex, not the NIK-driven non-canonical kinase. On the old node it let any IKK perturbation leak through ikka → relb → baff.",
     "cell_context": [
       "monocyte",
       "macrophage",
@@ -1796,7 +1796,7 @@ export const edges = [
     "cellContextNote": "Curated-database fill 2026-11-11: intersection of the two endpoint nodes' cell_context."
   },
   {
-    "from": "ikka",
+    "from": "ikka-canon",
     "to": "irf7",
     "kind": "phos",
     "label": "CHUK → IRF7",
@@ -1811,7 +1811,7 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "evidenceTierNote": "Curated-database fill 2026-11-11 (CP-0222): signor row(s), mechanism 'phosphorylation', PMID 16612387. Tier from the cited papers' MeSH (cell/animal system => L3 floor; otherwise L1).",
     "interaction_type": "kinase_phosphorylation",
-    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '+'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: CHUK → IRF7 (the atlas nodes are IKKα → IRF7). Reviewer notes: Sol: IKKα supports IRF7 activation in the TLR7/9-driven plasmacytoid-dendritic-cell interferon pathway rather than representing a universal noncanonical NF-κB step. DeepSeek: IKKα (CHUK)→IRF7 phosphorylation (PMID 16612387) is real and adds a second IRF7 kinase beyond `ikke`.",
+    "detail": "Added from SIGNOR (direction curated) after two-family review (Sol, DeepSeek): both kept it, both gave sign '+'. The SIGNOR copy used here has no effect column, so the sign is the reviewers' agreed reading, not a curated field. Gene-level row: CHUK → IRF7 (the atlas nodes are IKKα → IRF7). Reviewer notes: Sol: IKKα supports IRF7 activation in the TLR7/9-driven plasmacytoid-dendritic-cell interferon pathway rather than representing a universal noncanonical NF-κB step. DeepSeek: IKKα (CHUK)→IRF7 phosphorylation (PMID 16612387) is real and adds a second IRF7 kinase beyond `ikke`. | Moved 2026-12-13 from ikka to ikka-canon (issue #181): this is IKKα acting in the TAK1-activated, NEMO-dependent canonical IKK complex, not the NIK-driven non-canonical kinase. On the old node it let any IKK perturbation leak through ikka → relb → baff.",
     "cell_context": [
       "monocyte",
       "macrophage",
@@ -2112,7 +2112,7 @@ export const edges = [
     "cellContextNote": "Curated-database fill 2026-11-11: the new node's cell_context intersected with the existing endpoint's."
   },
   {
-    "from": "ikka",
+    "from": "ikka-canon",
     "to": "tax1bp1",
     "kind": "associate",
     "label": "IKKα phosphorylates TAX1BP1",
@@ -2126,7 +2126,7 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "evidenceTierNote": "Curated-database fill 2026-11-11 (CP-0303): PMID 21765415. Tier from the cited papers' MeSH (cell/animal system => L3 floor).",
     "interaction_type": "phosphorylation",
-    "detail": "New node agreed by both reviewer families. The reviewers did not agree on this node's sign, so its links are unsigned.",
+    "detail": "New node agreed by both reviewer families. The reviewers did not agree on this node's sign, so its links are unsigned. | Moved 2026-12-13 from ikka to ikka-canon (issue #181): this is IKKα acting in the TAK1-activated, NEMO-dependent canonical IKK complex, not the NIK-driven non-canonical kinase. On the old node it let any IKK perturbation leak through ikka → relb → baff.",
     "cell_context": [
       "monocyte",
       "macrophage",
@@ -2574,7 +2574,7 @@ export const edges = [
     "cellContextNote": "Curated-database fill 2026-11-11: the new node's cell_context intersected with the existing endpoint's."
   },
   {
-    "from": "ikka",
+    "from": "ikka-canon",
     "to": "pias1",
     "kind": "associate",
     "label": "IKKα phosphorylates PIAS1",
@@ -2588,7 +2588,7 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "evidenceTierNote": "Curated-database fill 2026-11-11 (CP-0376): PMID 17540171. Tier from the cited papers' MeSH (cell/animal system => L3 floor).",
     "interaction_type": "phosphorylation",
-    "detail": "New node agreed by both reviewer families. The reviewers did not agree on this node's sign, so its links are unsigned.",
+    "detail": "New node agreed by both reviewer families. The reviewers did not agree on this node's sign, so its links are unsigned. | Moved 2026-12-13 from ikka to ikka-canon (issue #181): this is IKKα acting in the TAK1-activated, NEMO-dependent canonical IKK complex, not the NIK-driven non-canonical kinase. On the old node it let any IKK perturbation leak through ikka → relb → baff.",
     "cell_context": [
       "monocyte",
       "macrophage",

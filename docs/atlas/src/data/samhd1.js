@@ -164,7 +164,7 @@ export const nodes = [
     "evidence": "S",
     "key": true,
     "summary": "Elevated 40–60% by dNTPase failure, with a disproportionate dGTP skew. The single upstream quantity from which four streams descend.",
-    "detail": "Four streams descend from this one number:\n  PURPLE — PNC1/PNC2 overload → POLG stalling → ox-mtDNA → NLRP3 (Loop B)\n  BLUE   — mtDNA escape via VDAC1 → cGAS (Loop A bridge)\n  RED    — IFN-I → JAK-STAT → ISGs → mitophagy block, ETC suppression\n  GOLD   — dG catabolism → uric acid → MSU crystals → NLRP3 (second Loop B input)",
+    "detail": "Four streams descend from this one number:\n  PURPLE — PNC1/PNC2 overload → POLG neosynthesis → ox-mtDNA → NLRP3 (Loop B)\n  BLUE   — mtDNA escape via VDAC1 → cGAS (Loop A bridge)\n  RED    — IFN-I → JAK-STAT → ISGs → mitophagy block, ETC suppression\n  GOLD   — dG catabolism → uric acid → MSU crystals → NLRP3 (second Loop B input)",
     "samhd1": "Measured by LC-MS/MS. This is the first-line Arm 1 readout, and the cheapest decisive experiment in the programme: a 40–60% elevation in primary heterozygous cells would establish that haploinsufficiency alone perturbs the pool, which no published work has yet shown.",
     "refs": [
       "franzolin2013",
@@ -761,6 +761,8 @@ export const edges = [
     "from": "samhd1-mito",
     "to": "vdac1",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Records the physical SAMHD1–VDAC1 interaction, not its effect. The effect (SAMHD1 restrains oligomerisation) is carried by the direct samhd1-mito ⊣ vdac1-oligo edge; a + here created a parallel samhd1-mito → vdac1 → vdac1-oligo route saying SAMHD1 PROMOTES the macropore (issue #181).",
     "label": "physical interaction on the outer membrane",
     "pathways": [
       "samhd1",
@@ -1189,7 +1191,6 @@ export const edges = [
     "from": "a565t",
     "to": "samhd1-heterotetramer",
     "kind": "produce",
-    "sign": "+",
     "interaction_type": "catalytic_activation",
     "evidence": "I",
     "evidence_tier": "L1_in_silico",
@@ -1206,7 +1207,6 @@ export const edges = [
     "from": "samhd1-heterotetramer",
     "to": "dntp-pool",
     "kind": "inhibit",
-    "sign": "-",
     "interaction_type": "allosteric_suppression",
     "evidence": "I",
     "evidence_tier": "L1_in_silico",
@@ -1236,6 +1236,28 @@ export const edges = [
     "evidence_tier": "L3_cell_line",
     "interaction_type": "allosteric_suppression",
     "cellContextNote": "Added 2026-12-12 from Yang 2023 (THP-1 knockout/knock-in plus HEK293T mapping). Restricted to monocyte/macrophage because THP-1 is the only SAMHD1-relevant system tested; no microglia, ipsc or dendritic-cell data in the paper.",
+    "cell_context": [
+      "monocyte",
+      "macrophage"
+    ]
+  },
+  {
+    "from": "samhd1",
+    "to": "ikka-canon",
+    "kind": "inhibit",
+    "label": "brake at the IKK complex: SAMHD1 binds IKKα and lowers its phosphorylation",
+    "pathways": [
+      "samhd1",
+      "nfkb"
+    ],
+    "evidence": "S",
+    "refs": [
+      "yang2023ikk"
+    ],
+    "detail": "EVIDENCE SPLIT, as for samhd1 ⊣ ikk. Demonstrated in THP-1 (grade S): SAMHD1 knockout raised LPS- and Sendai-virus-induced phosphorylation of IKKα (with IKKβ, IKKγ and IκBα), knock-in reduced it, and endogenous SAMHD1 co-immunoprecipitates with IKKα. Recombinant SAMHD1 binds IKKα directly in vitro. HEK293T overexpression only (grade S, cell-line system): the SAMHD1 HD domain and the IKKα kinase domain are required for binding, and SAMHD1 reduces TAK1 co-immunoprecipitation with IKKα. Every result is in the canonical (LPS / virus → TAK1 → IKK complex) setting, which is why the edge targets ikka-canon and not the NIK-driven non-canonical ikka: Yang 2023 did not test p100 processing, RelB or BAFF. Not tested: primary cells, heterozygous SAMHD1 or A565T; reading this as higher resting NF-κB tone in A565T carriers is inference (grade I). Parked on 2026-12-12 (PR #332) until the IKKα split; added 2026-12-13 (issue #181).",
+    "evidence_tier": "L3_cell_line",
+    "interaction_type": "allosteric_suppression",
+    "cellContextNote": "Added 2026-12-13 from Yang 2023 (THP-1 knockout/knock-in plus HEK293T mapping). Restricted to monocyte/macrophage because THP-1 is the only SAMHD1-relevant system tested.",
     "cell_context": [
       "monocyte",
       "macrophage"

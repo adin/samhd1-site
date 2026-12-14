@@ -57,7 +57,7 @@
  * Do not quote a number from this module as a predicted fold-change.
  */
 
-import { EDGE_KINDS, BASELINE, PERTURBATIONS } from './config.js';
+import { edgeSign, BASELINE, PERTURBATIONS } from './config.js';
 import { NODES, EDGES } from './data/index.js';
 
 // ── Adjacency, built once ────────────────────────────────────────────────
@@ -82,7 +82,7 @@ function influenceFrom(startId, reach) {
     const next = [];
     for (const [id, val] of frontier) {
       for (const e of OUT.get(id) ?? []) {
-        const sign = EDGE_KINDS[e.kind]?.sign ?? 1;
+        const sign = edgeSign(e);
         const v = val * sign * reach;
         if (Math.abs(v) < EPSILON) continue;
         const cur = infl.get(e.to);
@@ -133,7 +133,7 @@ export function activityFor(stateId) {
     // antagonist differ only in the sign already on the edge.
     const push = new Map();
     for (const de of OUT.get(st.drug) ?? []) {
-      const dSign = EDGE_KINDS[de.kind]?.sign ?? 1;
+      const dSign = edgeSign(de);
       for (const [id, v] of influenceFrom(de.to, st.reach)) {
         const p = BASELINE.strength * st.efficacy * dSign * v;
         const cur = push.get(id);

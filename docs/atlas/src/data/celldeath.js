@@ -611,6 +611,8 @@ export const edges = [
     "from": "lubac",
     "to": "ripk1",
     "kind": "ubiq",
+    "sign": 0,
+    "signNote": "M1 chains redirect RIPK1 from its death output (ripk1 → ripk3) toward survival signalling (ripk1 → nfkb). One node cannot hold both, so no single sign is right: + made LUBAC raise necroptosis, − would make it lower NF-κB. Sign 0 until RIPK1 is split into scaffold and kinase states (issue #181).",
     "label": "M1 chains push RIPK1 toward survival signalling",
     "pathways": [
       "celldeath",

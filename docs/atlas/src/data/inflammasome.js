@@ -518,7 +518,7 @@ export const nodes = [
     "lod": 1,
     "evidence": "I",
     "summary": "Third NLRP3 input, independent of cGAS status; hits an NLRP3 already sensitised by NF-κB priming.",
-    "detail": "The feedforward trap: one genetic lesion generates both NLRP3 ligands at once. dGTP excess yields ox-mtDNA through POLG stalling AND MSU crystals through purine catabolism — driving NLRP3 from two directions with a single mutation. Note the honest caveat: MSU crystal presence in SAMHD1-null cells has not been confirmed by peer-reviewed primary data and is carried as inferred input only.",
+    "detail": "The feedforward trap: one genetic lesion generates both NLRP3 ligands at once. dGTP excess yields ox-mtDNA through POLG neosynthesis AND MSU crystals through purine catabolism — driving NLRP3 from two directions with a single mutation. Note the honest caveat: MSU crystal presence in SAMHD1-null cells has not been confirmed by peer-reviewed primary data and is carried as inferred input only.",
     "refs": [
       "martinon2006",
       "swanson2019",

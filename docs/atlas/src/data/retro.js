@@ -1947,6 +1947,8 @@ export const edges = [
     "from": "trex1",
     "to": "ags-family",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Classification (this gene is an AGS locus), not a causal interaction; it should not propagate activity into the AGS-family grouping node (issue #181).",
     "label": "AGS1",
     "pathways": [
       "retro"
@@ -1968,6 +1970,8 @@ export const edges = [
     "from": "rnaseh2",
     "to": "ags-family",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Classification (this gene is an AGS locus), not a causal interaction; it should not propagate activity into the AGS-family grouping node (issue #181).",
     "label": "AGS2/3/4",
     "pathways": [
       "retro"
@@ -1989,6 +1993,8 @@ export const edges = [
     "from": "samhd1",
     "to": "ags-family",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Classification (this gene is an AGS locus), not a causal interaction; it should not propagate activity into the AGS-family grouping node (issue #181).",
     "label": "AGS5 — this family",
     "pathways": [
       "retro",
@@ -2013,6 +2019,8 @@ export const edges = [
     "from": "adar1",
     "to": "ags-family",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Classification (this gene is an AGS locus), not a causal interaction; it should not propagate activity into the AGS-family grouping node (issue #181).",
     "label": "AGS6",
     "pathways": [
       "retro"
@@ -2034,6 +2042,8 @@ export const edges = [
     "from": "mda5",
     "to": "ags-family",
     "kind": "bind",
+    "sign": 0,
+    "signNote": "Classification (this gene is an AGS locus), not a causal interaction; it should not propagate activity into the AGS-family grouping node (issue #181).",
     "label": "AGS7 (IFIH1 gain-of-function)",
     "pathways": [
       "retro"

@@ -75,6 +75,13 @@ for (const e of EDGES) {
   if (!NODE_BY_ID.has(e.to))   { problems.push(`edge ${e.from}→${e.to}: unknown target "${e.to}" (module ${e.module})`); ok = false; }
   if (!EDGE_KINDS[e.kind])     { problems.push(`edge ${e.from}→${e.to}: unknown kind "${e.kind}"`); ok = false; }
   for (const p of e.pathways ?? []) if (!PATHWAYS[p]) problems.push(`edge ${e.from}→${e.to}: unknown pathway "${p}"`);
+  // A per-edge sign overrides the kind's default polarity (issue #181), so it must be a real
+  // polarity and must say why it differs — an unexplained override is a silent sign flip.
+  if ('sign' in e) {
+    if (![-1, 0, 1].includes(e.sign)) problems.push(`edge ${e.from}→${e.to}: sign must be -1, 0 or 1 (got ${JSON.stringify(e.sign)})`);
+    else if (!e.signNote) problems.push(`edge ${e.from}→${e.to}: sign set without a signNote saying why it differs from kind "${e.kind}"`);
+    else if (EDGE_KINDS[e.kind] && EDGE_KINDS[e.kind].sign === e.sign) problems.push(`edge ${e.from}→${e.to}: sign ${e.sign} repeats kind "${e.kind}"'s default; drop it`);
+  }
   if (ok) validEdges.push(e);
 }
 EDGES.length = 0;

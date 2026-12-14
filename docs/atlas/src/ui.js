@@ -6,7 +6,7 @@
  * scene, and vice versa.
  */
 
-import { COMPARTMENTS, PATHWAYS, CLASSES, EDGE_KINDS, EVIDENCE, STREAMS, PERTURBATIONS } from './config.js';
+import { COMPARTMENTS, PATHWAYS, CLASSES, EDGE_KINDS, EVIDENCE, STREAMS, PERTURBATIONS, edgeSign } from './config.js';
 import { NODES, NODE_BY_ID, EDGES_BY_NODE, PATHWAY_COUNTS } from './data/index.js';
 import { CROSSLINKS as XLINKS, CROSSLINK_KINDS as XKINDS, SIBLING as XSIB,
          siblingUrl as xUrl } from './data/crosslinks.js';
@@ -381,7 +381,7 @@ export function renderEdgeInspector(edge, cb) {
   const kind = EDGE_KINDS[edge.kind];
   const a = NODE_BY_ID.get(edge.from), b = NODE_BY_ID.get(edge.to);
   const glyph = kind.head === 'bar' ? '⊣' : '→';
-  const sign = kind.sign ?? 1;
+  const sign = edgeSign(edge);
 
   const parts = [];
   parts.push(`<div class="insp-kicker" style="color:${hex(kind.color)}">Interaction — ${esc(kind.label)}</div>`);
@@ -871,7 +871,7 @@ export function showPathStep(route, stepIdx, cb) {
   // The running product up to and including this step — so at any point you
   // can see whether the cascade is currently pushing the endpoint up or down.
   let running = 1;
-  for (let i = 0; i <= stepIdx; i++) running *= EDGE_KINDS[route.steps[i].kind].sign ?? 1;
+  for (let i = 0; i <= stepIdx; i++) running *= edgeSign(route.steps[i]);
 
   pathHud.innerHTML = `
     <div class="step-kicker">
