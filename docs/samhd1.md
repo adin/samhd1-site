@@ -10,8 +10,14 @@ documented functions:
 - **dNTPase** — hydrolyzes the DNA building blocks (dNTPs) to keep cytoplasmic
   nucleotide pools low. This is its best-known role and the primary way it
   restricts retroviruses (including HIV-1) and mobile genetic elements.
-- **3′→5′ exonuclease** — degrades stray single-stranded DNA before it can
-  trip innate-immune DNA sensors.
+- **Single-stranded nucleic-acid binding** — binds exposed guanine bases in
+  single-stranded DNA and RNA through the same activator site that GTP uses,
+  which both holds those strands and switches the enzyme out of its
+  dNTPase-active form. Some groups have additionally reported a 3′→5′
+  exonuclease activity against single-stranded DNA and RNA; others, working
+  with more stringently purified protein, find none and attribute the earlier
+  signal to trace nuclease contamination. We treat the nuclease activity as
+  unresolved.
 - **Condensate formation (LLPS)** — sequesters cytoplasmic nucleic acids away
   from the sensors MDA5 and TLR3.
 - **DNA-repair scaffold** — supports homologous recombination and stabilizes
