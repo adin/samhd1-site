@@ -1855,9 +1855,10 @@ export const edges = [
     ],
     "evidence": "S",
     "refs": [
-      "maharana2022"
+      "maharana2022",
+      "orris2023guanine"
     ],
-    "evidenceTierNote": "Fixed 2026-09-13 (cell_context topical-fit literature audit follow-up): this edge previously cited schumann2023, which has no LLPS/condensate content at all -- the actual source is maharana2022 (SAMHD1 as an ssRNA 3' exonuclease whose loss dissolves RNA-protein condensates, releasing sequestered dsRNA to RLR sensing).",
+    "evidenceTierNote": "Fixed 2026-09-13 (cell_context topical-fit literature audit follow-up): this edge previously cited schumann2023, which has no LLPS/condensate content at all -- the actual source is maharana2022 (loss of SAMHD1 dissolves RNA-protein condensates, releasing sequestered dsRNA to RLR sensing). MECHANISM NOTE AMENDED 2026-12-17: the earlier wording described SAMHD1 here as an 'ssRNA 3' exonuclease'. The sequestration phenotype in maharana2022 is cellular and is not disputed, so the edge, its sign and its grade are unchanged; but the proposed enzymatic mechanism is contested. Seamon 2015 found no active-site-associated nuclease activity, and orris2023guanine adds direct negative evidence (<=5% ssRNA degradation in 2 h with stringently purified protein; trace bacterial nucleases found by proteomics; no RNA density in the HD active site). Treat SAMHD1 nuclease activity as unresolved and do not restate it as this edge's mechanism.",
     "evidence_tier": "L3_cell_line",
     "interaction_type": "allosteric_suppression",
     "cellContextNote": "Fixed 2026-09-13 (cell_context topical-fit literature audit): cd4_tcell removed (no citation in this file used a T cell of any kind) and dendritic_cell/ipsc added, converging this edge's cell_context with its own endpoint nodes' array -- the prior node/edge split was a pure batch-authoring artifact (this exact edge array, minus cd4_tcell, is this atlas's 353-instance default template, applied here without per-edge judgment). See the retro.js node cellContextNote and analysis/handoffs/HANDOFF_2026-09-12_cell_context_topical_fit_audit.md for the full reasoning (hsc->ipsc, microglia's AGS/CNS basis, etc.).",

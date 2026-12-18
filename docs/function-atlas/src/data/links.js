@@ -334,6 +334,42 @@ export const LINKS = [
   },
   {
     "from": "mrna-deg",
+    "to": "ssna-tetramer",
+    "kind": "drives",
+    "evidence": "S",
+    "detail": "Guanine recognition at the A1 site is what builds the bridged tetramer: one guanine gives a dimer, and two or more about 20 nt apart tether two dimers into T* -- the defined-spacing optimum being an ssRNA result, since the matched two-guanine ssDNA series produced very little T*, while mixed-sequence ssDNA32 did form it. So the binding function is also the route into the inactive form. The route is not monotonic in load: in GAXL crosslinking titrations with SAMHD1 fixed at 1 uM, T* is the species seen while strand concentration is at or below the monomer concentration, and once strand concentration exceeds it the dimer predominates at the expense of T*, which the authors attribute to excess strands competing for the same sites rather than bridging across them. So T* is favoured near stoichiometric parity, not at the highest ssNA load. How clean that parity regime is depends on the method: the cryo-EM sample, at 3.5 uM ssRNA32 against 6.2 uM protein and so below parity, was a heterogeneous mixture of about 40% dimer, 40% tetramer and 20% hexamer particles, which the authors could not explain and suggested may come from loose complexes dissociating on vitrification. Measured with ssRNA32 and ssDNA32 in vitro; the cellular ratio is unknown.",
+    "evidence_tier": "L2_recombinant",
+    "interaction_type": "allosteric_relay",
+    "refs": [
+      "[74]"
+    ],
+    "cell_context": [
+      "monocyte",
+      "macrophage",
+      "microglia",
+      "cd4_tcell"
+    ]
+  },
+  {
+    "from": "ssna-tetramer",
+    "to": "dntpase",
+    "kind": "prevents",
+    "evidence": "S",
+    "detail": "T* is catalytically dead with its iron intact, and the guanines that hold it together occupy the same A1 site GTP needs; the authors propose that tethering gives them an avidity advantage over free GTP at a lower entropic cost, which they did not measure. Enzyme taken into T* is enzyme withdrawn from dNTPase duty, which is why nucleic-acid load and dNTP control are not independent jobs. How much capacity this actually costs at a given gene dose has not been measured.",
+    "evidence_tier": "L2_recombinant",
+    "interaction_type": "allosteric_suppression",
+    "refs": [
+      "[74]"
+    ],
+    "cell_context": [
+      "monocyte",
+      "macrophage",
+      "microglia",
+      "cd4_tcell"
+    ]
+  },
+  {
+    "from": "mrna-deg",
     "to": "transcription",
     "kind": "maintains",
     "evidence": "I",

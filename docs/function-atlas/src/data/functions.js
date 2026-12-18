@@ -144,8 +144,8 @@ export const FUNCTIONS = [
     "criticality": "High",
     "impact": "Moderate",
     "priority": "Monitor",
-    "relevance": "Non-catalytically binds single-stranded RNA with high affinity without active site-associated nuclease activity; coordinates with stress granules and post-transcriptional buffering (Seamon et al. 2015, Jang et al. 2025)",
-    "rationale": "Non-catalytic stoichiometric nucleic acid binding distinct from dNTPase activity; moderate ~40% loss under haploinsufficiency",
+    "relevance": "Non-catalytically binds single-stranded RNA with high affinity without active site-associated nuclease activity; coordinates with stress granules and post-transcriptional buffering (Seamon et al. 2015, Jang et al. 2025). Binding is sequence-selective, not generic: the guanine-specific A1 activator site -- the same site GTP uses -- recognises exposed guanine bases in ssDNA and ssRNA, and about 20 nucleotides 3' of that guanine are needed to reach the adjacent non-specific binding surface. The number and spacing of guanines then sets the oligomeric state: one guanine gives a dimer, and two or more spaced ~20 nt apart give the inactive bridged tetramer T* (see ssna-tetramer) -- robustly in ssRNA, while the equivalent defined-spacing ssDNA constructs produced very little T*, so the tetramer arm of the rule is an RNA result. A long transcript carries an ensemble of both along its length (Orris et al. 2023)",
+    "rationale": "Non-catalytic stoichiometric nucleic acid binding distinct from dNTPase activity; moderate ~40% loss under haploinsufficiency. Orris 2023 makes this node a competitive input to dNTPase rather than a parallel job: guanines tethered in one strand occupy the A1 site that GTP uses, and the authors propose that tethering gives them an avidity advantage over the equivalent free nucleotides at a lower entropic cost, so that single-stranded nucleic-acid load pulls enzyme out of the dNTPase-active tetramer. That mechanism is proposed, not measured. Under haploinsufficiency it has been read here as a dosage amplifier rather than merely a dosage loss -- the same ssNA load would capture a larger FRACTION of a halved pool -- but note that halving the protein also raises the strand-to-protein ratio, and in the paper's own titration T* gives way to the dimer once strands exceed protein, so the direction of the net effect in a heterozygote is not settled by this paper either way. Both readings are inferences from in vitro binding behaviour, neither has been measured at any gene dose, and neither is reflected in the 0.4 loss value, which is unchanged",
     "locEvidence": "S",
     "domain": "immune",
     "lossLabel": "Modestly Impaired",
@@ -153,7 +153,8 @@ export const FUNCTIONS = [
     "loss": 0.4,
     "refs": [
       "[39]",
-      "[21]"
+      "[21]",
+      "[74]"
     ],
     "layer": 2,
     "evidence_tier": "L2_recombinant",
@@ -163,6 +164,34 @@ export const FUNCTIONS = [
       "cd4_tcell",
       "microglia",
       "hsc",
+      "ipsc"
+    ]
+  },
+  {
+    "id": "ssna-tetramer",
+    "label": "ssNA-Bridged Inactive Tetramer (T*)",
+    "compartment": "cytosol",
+    "tier": "regulation",
+    "layer": 1,
+    "category": "Allosteric Regulation",
+    "criticality": "High",
+    "impact": "Moderate",
+    "priority": "Important",
+    "relevance": "A tetramer that does no work. Two or more guanine bases spaced about 20 nucleotides apart in one ssRNA strand bridge the guanine-specific A1 sites of two SAMHD1 dimers, holding them together as a tetramer (T*) that has neither dNTPase nor RNase activity. Cryo-EM shows why: the active site is compressed and partly occluded by a coil of residues 503-510, and holds no nucleotide density. The inactivity is not a metal problem -- catalytic iron is present at 0.96 atoms per monomer by ICP-MS. T* is not the only species even below strand/protein parity: the cryo-EM sample scored about 40% dimer, 40% tetramer and 20% hexamer particles, the hexamer being too sparse and too orientationally biased to solve and of unknown biological significance; the authors could not account for the gap from their crosslinking results. Nor is it the canonical tetramer with cargo attached: the interfacial D361/H364/R372 hydrogen-bond network that normally holds dimer to dimer is displaced, and the assembly is tethered by the nucleic-acid strand instead of by that protein-protein network (Orris et al. 2023; PDB 8TDV/8TDW against the canonical 7UJN)",
+    "rationale": "Recombinant human SAMHD1, cryo-EM plus crosslinking and activity assays. This node exists because tetramer stoichiometry is not sufficient for activity, which the atlas otherwise states only as a caveat: T* is a second, structurally resolved route to a dead tetramer alongside the wrong-metal route (Calderone 2026), and it is reached by a different input -- guanine count and spacing in single-stranded nucleic acid rather than metal identity. The oxidised states are inactive but are NOT inactive tetramers and do not belong in that list: c522-redox records oxidation inhibiting dNTPase by preventing tetramerisation, and ox-dna-bind is the oxidised ssDNA-bound DIMER. Two cautions carried deliberately: no A565T or heterozygous construct has been tested, so the lossKind is untested; and because T* keeps tetramer stoichiometry while losing the protein-protein interface network, a fall in modelled dimer-dimer interface contacts does not by itself mean a tetramer has come apart in a cell, where nucleic acid can tether what the protein interface no longer holds",
+    "locEvidence": "S",
+    "domain": "dntp",
+    "lossLabel": "A565T effect on ssNA-induced oligomers untested",
+    "lossKind": "untested",
+    "refs": [
+      "[74]"
+    ],
+    "evidence_tier": "L2_recombinant",
+    "cell_context": [
+      "monocyte",
+      "macrophage",
+      "cd4_tcell",
+      "hek293t",
       "ipsc"
     ]
   },

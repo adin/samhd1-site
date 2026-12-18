@@ -348,7 +348,8 @@ export const REFS = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4450836/"
     },
     "atlas": {
-      "finding": "SAMHD1 possesses direct RNase activity degrading retroviral genomic RNA in macrophages independent of dNTPase; reduces viral cDNA synthesis ~2-fold; specifically restricts retroviruses (FIV, F-MLV, EIAV, HIV) but not non-retro RNA viruses"
+      "finding": "Reports direct RNase activity degrading retroviral genomic RNA in macrophages independent of dNTPase; reduces viral cDNA synthesis ~2-fold; specifically restricts retroviruses (FIV, F-MLV, EIAV, HIV) but not non-retro RNA viruses",
+      "note": "CONTESTED, and the atlas treats the nuclease activity as unresolved rather than established. Seamon 2015 (ref [39]) found no active-site-associated nuclease activity, and Orris 2023 (ref [74]) reports <=5% ssRNA degradation in 2 h with trace E. coli nucleases detected by proteomics and no RNA density in the HD active site. This paper stands unretracted and Orris is the disputing lab, so neither side is cited here as settled. Do not harden either into a refutation."
     }
   },
   "[38]": {
@@ -758,6 +759,19 @@ export const REFS = {
     "atlas": {
       "finding": "SAMHD1 binds IKKα and IKKβ and suppresses IKKα/β/γ and IκBα phosphorylation after LPS or Sendai virus in THP-1 cells; the HD domain mediates binding and SAMHD1 reduces TAK1 association with IKKα/β",
       "note": "Full text read 2026-12-12. THP-1 knockout/knock-in plus endogenous co-IP and recombinant in vitro binding; domain mapping and TAK1 displacement are HEK293T overexpression only. No primary cells, no heterozygous or A565T data."
+    }
+  },
+  "[74]": {
+    "bibliography": {
+      "short": "Orris B et al. 2023 - Nucleic Acids Res",
+      "full": "Orris B, Sung MW, Bhat S, Xu Y, Huynh KW, Han S, Johnson DC, Bosbach B, Shields DJ, Stivers JT. Guanine-containing ssDNA and RNA induce dimeric and tetrameric structural forms of SAMHD1. Nucleic Acids Res. 2023;51(22):12443-12458.",
+      "url": "https://doi.org/10.1093/nar/gkad971",
+      "doi": "10.1093/nar/gkad971",
+      "pmid": "37930833"
+    },
+    "atlas": {
+      "finding": "The guanine-specific A1 activator site targets SAMHD1 to guanine bases in ssDNA and ssRNA; one guanine induces a dimer and two or more spaced ~20 nt apart induce a tetramer (T*) bridged by a single nucleic-acid strand across two A1 sites, the defined-spacing optimum being an ssRNA result (the matched two-guanine ssDNA series gave very little T*, though mixed-sequence ssDNA32 did form it); T* has neither dNTPase nor RNase activity despite full catalytic iron occupancy, and lacks the protein-protein dimer-dimer network that stabilises the canonical tetramer",
+      "note": "Full text read 2026-12-17 (PMC10711556). Recombinant human SAMHD1; cryo-EM structures PDB 8TDV/EMD-41174 (closed T*) and 8TDW/EMD-41175 (open T*), compared with the dGTPaS-saturated canonical tetramer 7UJN. Cryo-EM sample composition at 3.5 uM ssRNA32 against 6.2 uM protein was about 40% dimer, 40% tetramer and 20% hexamer particles, so T* is not the sole species even below parity; the hexamer was unsolvable and its significance unknown. Inactivity is not a metal problem: 0.96 Fe per monomer by ICP-MS, with the active site compressed and partly occluded by residues 503-510. The interfacial D361/H364/R372 hydrogen-bond network is displaced relative to the canonical tetramer. Specificity proved by the D137N xanthine-specificity swap; guanine in T* hydrogen-bonds D137, Q142 and R145 exactly as GTP does. The authors propose, without measuring it, that tethered guanines out-compete free GTP for A1 through avidity. Their ssNA titrations also show T* giving way to the dimer once strand concentration exceeds the SAMHD1 concentration, so T* is favoured near stoichiometric parity rather than at maximal ssNA load; and in the defined two-guanine constructs the ~20 nt spacing optimum was an ssRNA result, with very little T* from the matched ssDNA series. Also reports negative evidence on SAMHD1 nuclease activity (<=5% ssRNA degradation in 2 h; trace E. coli PNPase, RNase E, RpsP and uvrA detected by proteomics; no RNA density in the HD active site) -- treated here as unresolved rather than refuted, since cell-based RNase claims stand unretracted and this is the disputing lab. No heterozygous or A565T data. In typst/refs.bib as orris_guanine_2023."
     }
   }
 };

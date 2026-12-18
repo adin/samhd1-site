@@ -324,9 +324,10 @@ export const nodes = [
     "samhd1": "SAMHD1 normally holds this pool inside LLPS condensates. Haploinsufficiency releases it into free solution where MDA5 can polymerise on it.",
     "refs": [
       "maharana2022",
-      "ahmad2018"
+      "ahmad2018",
+      "orris2023guanine"
     ],
-    "evidenceTierNote": "Fixed 2026-09-13 (cell_context topical-fit literature audit follow-up): schumann2023 replaced with maharana2022 -- this node's entire claim is about LLPS condensate sequestration, which schumann2023 has no content on at all.",
+    "evidenceTierNote": "Fixed 2026-09-13 (cell_context topical-fit literature audit follow-up): schumann2023 replaced with maharana2022 -- this node's entire claim is about LLPS condensate sequestration, which schumann2023 has no content on at all. Amended 2026-12-17: the condensate claim stands on maharana2022's cellular data, but SAMHD1's proposed ssRNA exonuclease activity is contested (Seamon 2015; orris2023guanine) and is not used here as the mechanism. orris2023guanine also shows the related non-catalytic route: guanines in ssRNA bind the A1 activator site and lock SAMHD1 into dimers and an inactive bridged tetramer.",
     "evidence_tier": "L3_cell_line",
     "cell_context": [
       "monocyte",
